@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-page">
+
+<div class="glass-container">
+
+    <div class="topbar">
+        <h2> Admin Panel</h2>
+        <a href="/">Home</a>
+    </div>
+
+    <div class="card-container">
+
+        <div class="glass-card">
+            <h3>📩 Messages</h3>
+            <p>Check all user queries</p>
+            <a href="/messages">Open</a>
+        </div>
+
+        <div class="glass-card">
+            <h3>🌐 Website</h3>
+            <p>Visit homepage</p>
+            <a href="/">Visit</a>
+        </div>
+
+        <div class="glass-card">
+            <h3>🚪 Logout</h3>
+            <p>Secure logout</p>
+            <a href="/logout">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

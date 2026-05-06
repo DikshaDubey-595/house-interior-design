@@ -1,0 +1,39 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<div class="glass-container">
+<h2 style="color:white;">📩 Messages</h2>
+<div class="admin-wrapper">
+
+<div class="sidebar">
+    <h2>BEINTERIOR</h2>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/messages">Messages</a>
+    <a href="/">Website</a>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <h2>Messages</h2>
+    </div>
+<div class="main-content">
+    
+<h2>Contact Messages</h2>
+
+<table border="1">
+<tr>
+  <th>ID</th>
+  <th>Name</th>
+  <th>Email</th>
+  <th>Message</th>
+</tr>
+
+{% for row in data %}
+<tr>
+  <td data-label="ID">{{ row[0] }}</td>
+  <td data-label="Name">{{ row[1] }}</td>
+  <td data-label="Email">{{ row[2] }}</td>
+  <td data-label="Message">{{ row[3] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
