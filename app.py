@@ -31,32 +31,30 @@ def init_db():
 
 init_db()
 
+
+# ✅ ABOUT DETAILS ROUTE (IMPORTANT) 
+@app.route('/about-details') 
+def about_details(): 
+      return render_template('about-details.html')
+ #services 
+@app.route('/interior-design') 
+def interior_design():
+      return render_template('interior-design.html')
+
+@app.route('/interior-styling') 
+def interior_styling(): 
+      return render_template('interior-styling.html') 
+     
+@app.route('/interior-architecture')
+def interior_architecture():
+         return render_template('interior-architecture.html')
+
 # ✅ HOME
 @app.route('/')
 def home():
     return render_template('index.html')
 
-# ---------- USER LOGIN ----------
-@app.route('/login', methods=['GET','POST'])
-def login():
-    if request.method == 'POST':
-        username = request.form['username']
-        password = request.form['password']
 
-        conn = sqlite3.connect('interior.db')
-        user = conn.execute(
-            "SELECT * FROM users WHERE username=? AND password=?",
-            (username,password)
-        ).fetchone()
-        conn.close()
-
-        if user:
-            session['user'] = username
-            return redirect('/')   # ✅ ONLY redirect
-        else:
-            return render_template("login.html", msg="Invalid Login ❌")
-
-    return render_template('login.html')
 
 
 
@@ -78,7 +76,7 @@ def contact():
     conn.commit()
     conn.close()
 
-    return redirect('/?success=1')
+    return f"Thank you {name}, your message has been saved ✅"
 # ✅ ADMIN LOGIN
 @app.route('/admin', methods=['GET', 'POST'])
 def admin():
@@ -109,11 +107,6 @@ def messages():
     return render_template('messages.html', data=data)
 
 # USER LOGOUT
-@app.route('/logout')
-def logout():
-    session.pop('user', None)
-    flash("Logged out successfully ✅")
-    return redirect('/login')
 
 # ADMIN LOGOUT
 @app.route('/admin/logout')
