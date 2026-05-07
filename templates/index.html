@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" integrity="sha512-PgQMlq+nqFLV4ylk1gwUOgm6CtIIXkKwaIHp/PAIWHzig/lKZSEGKEysh0TCVbHJXCLN7WetD8TFecIky75ZfQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-<script src="{{url_for('static',filename='index.js')}}"></script>
+
 </head>
 <body>
     
@@ -32,7 +32,7 @@
                     
                 </ul>
             </nav>
-            <div class="BURGER">&#9776</div>
+            <div class="burger">☰</div>
             </div>
             <div class="content">
                 <h1 class="heading"> LUXURIOUS<span> CREATIVE AND<br> COMFORTABLE </span>INTERIOR</h1>
@@ -114,19 +114,8 @@
 
     <!--contact-->
 
-    <section class="sec" id="CONTACT">
-        {% if success %}
     
-<div style="
-    background:#d4edda;
-    color:#155724;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:10px;
-">
-    {{ success }}
-</div>
-{% endif %}
+    <section class="sec" id="CONTACT">
         <h1 class="heading">We bring life <br> to your <span> dream sapce</span></h1>
         <div class="contact_sec">
             <div class="contact_box">
@@ -141,7 +130,24 @@
 
     <textarea name="message" placeholder="Your Message" required></textarea>
 
-    <button class="btn btn2" type="submit">Submit</button>
+    
+    {% if not session.get('user') %}
+
+        <div class="login-warning">
+            ⚠️ Please login first before filling the contact form
+
+            <br><br>
+
+            <a href="/login">
+                <button type="button">Go To Login</button>
+            </a>
+        </div>
+
+    {% else %}
+
+        <button class="btn btn2" type="submit">Submit</button>
+
+    {% endif %}
 
 </form>
               
@@ -207,7 +213,7 @@
 
 
      
-    <script src="index.js"></script>
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
 
 
    

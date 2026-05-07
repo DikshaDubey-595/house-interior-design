@@ -42,22 +42,35 @@ button{
 
 <h2>Login</h2>
 
-{% if not session.get('user') %}
-    <p style="color:red; font-weight:bold;">
-        ⚠️ Please login first before filling the form
-    </p>
 
-    <a href="/login">Go to Login</a>
-{% endif %}
 
 <form method="POST">
-    <input type="text" name="username" placeholder="Username" required>
-    <input type="password" name="password" placeholder="Password" required>
+
+    <input type="text"
+           name="username"
+           placeholder="Enter Username"
+           required>
+
+    <input type="password"
+           name="password"
+           placeholder="Enter Password"
+           required>
 
     <button type="submit">Login</button>
-</form>
 
+</form>
+<br>
+<p>
+    Don't have an account?
+</p>
+
+<a href="/signup">
+    <button type="button">
+        Register / Sign Up
+    </button>
+</a>
 </div>
+
 
 </body>
 </html>

@@ -64,7 +64,7 @@ padding-right: 20px;
 }
 .burger{
 display: none;
-color: aliceblue;
+color: rgb(244, 248, 252);
 }
 /*_____content*/
 .content{
@@ -346,15 +346,29 @@ html {
 .box img{
     width: 90%;
 }
-.contact-sec{
-    flex-direction: column;
-}
-.contact_box{
-width: 80%;
-margin-bottom: 3%;
-}
-.map-container{
-    width: 80%;
+@media only screen and (max-width:768px){
+
+    .contact_sec{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact_box{
+        width: 100%;
+        padding: 20px;
+    }
+
+    .contact_box input,
+    .contact_box textarea,
+    .contact_box button{
+        width: 100%;
+    }
+
+    .map-container{
+        width: 100%;
+        min-height: 300px;
+        margin-top: 20px;
+    }
 }
 .footer{
     justify-content: flex-end;
@@ -404,9 +418,8 @@ font-size: 22px;
         font-size: 35px;
      }
      .h-class{
-        height: 100vh;
-        opacity: 0;
-     }
+    right: -220px;
+}
      .v-class{
         opacity: 0;
      }
@@ -437,8 +450,10 @@ width: 90%;
         grid-template-columns: repeat(2, 1fr);
     }
     .map-container{
+        margin-top: 20px;
+        margin-bottom: 50px;
         width: 100%;
-        padding: 40% 0;
+        padding: 45% 0;
     }
     .box{
         left: 7%;

@@ -30,6 +30,19 @@ def init_db():
     conn.close()
 
 init_db()
+init_db()
+
+# TEST USER ADD
+conn = sqlite3.connect('interior.db')
+cursor = conn.cursor()
+
+cursor.execute(
+    "INSERT INTO users (username, password) VALUES (?, ?)",
+    ("admin", "1234")
+)
+
+conn.commit()
+conn.close()
 
 
 # ✅ ABOUT DETAILS ROUTE (IMPORTANT) 
@@ -49,10 +62,19 @@ def interior_styling():
 def interior_architecture():
          return render_template('interior-architecture.html')
 
+
+@app.route('/privacy')
+def privacy():
+         return render_template('privacy.html')
+
+@app.route('/terms')
+def terms():
+         return render_template('terms.html')
 # ✅ HOME
 @app.route('/')
 def home():
     return render_template('index.html')
+
 
 
 
@@ -105,14 +127,85 @@ def messages():
     conn.close()
 
     return render_template('messages.html', data=data)
+# USER LOGIN
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+
+    if request.method == 'POST':
+
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        conn = sqlite3.connect('interior.db')
+        cursor = conn.cursor()
+
+        cursor.execute(
+            "SELECT * FROM users WHERE username=? AND password=?",
+            (username, password)
+        )
+
+        user = cursor.fetchone()
+
+        conn.close()
+
+        if user:
+            session['user'] = user[1]
+            return redirect('/')
+
+        else:
+            return "Invalid Username or Password"
+
+    return render_template('login.html')
 
 # USER LOGOUT
+@app.route('/logout')
+def logout():
+    session.pop('user', None)
+    return redirect('/')
+
 
 # ADMIN LOGOUT
 @app.route('/admin/logout')
 def admin_logout():
     session.pop('admin', None)
     return redirect('/admin')
+
+# USER REGISTER / SIGNUP
+@app.route('/signup', methods=['GET', 'POST'])
+def signup():
+
+    if request.method == 'POST':
+
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        conn = sqlite3.connect('interior.db')
+        cursor = conn.cursor()
+
+        # CHECK USER ALREADY EXISTS
+        cursor.execute(
+            "SELECT * FROM users WHERE username=?",
+            (username,)
+        )
+
+        existing_user = cursor.fetchone()
+
+        if existing_user:
+            conn.close()
+            return "Username already exists"
+
+        # INSERT NEW USER
+        cursor.execute(
+            "INSERT INTO users (username, password) VALUES (?, ?)",
+            (username, password)
+        )
+
+        conn.commit()
+        conn.close()
+
+        return redirect('/login')
+
+    return render_template('signup.html')
 
 # RUN
 if __name__ == "__main__":

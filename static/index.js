@@ -8,14 +8,15 @@ if (window.scrollY > 20){
 }
 })
 
-let burger=document.querySelector('.burger')
-let nav=document.querySelector('.nav')
-let navbarItems=document.querySelector('.navbar-items')
+let burger = document.querySelector('.burger')
+let nav = document.querySelector('.nav')
+let navbarItems = document.querySelector('.navbar-items')
 
-burger.addEventListener('click',() =>{
+burger.addEventListener('click', () => {
     navbarItems.classList.toggle('h-class')
     nav.classList.toggle('v-class')
 })
+
 
 
 
