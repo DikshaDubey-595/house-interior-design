@@ -34,18 +34,54 @@
             </nav>
             <div class="burger">☰</div>
             </div>
-            <div class="content">
-                <h1 class="heading"> LUXURIOUS<span> CREATIVE AND<br> COMFORTABLE </span>INTERIOR</h1>
-                <p class="para"> respnsible for the layout of the interior space in a building or structure
-                    <br>the design impact on the wellbeing, safety and function of the interior.</P> <br>
-                   <a href="{{ url_for('static', filename='files/brochure.pdf') }}" download class="btn">
-   Download 
-</a>
+            <div class="hero-content">
 
-                    
-            </div>
-        
-    </section>
+    
+        <h1>
+    Luxury <span>Creative &</span><br>
+    Comfortable Interior
+</h1>
+   
+
+    <p>
+        Transform your dream home into a beautiful and functional
+        space with premium interior solutions crafted specially
+        for modern lifestyles.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#CONTACT" class="btn-primary">
+            Book Consultation
+        </a>
+
+        <a href="#SERVICES" class="btn-secondary">
+            Explore Services
+        </a>
+
+    </div>
+
+    <div class="hero-stats">
+
+        <div class="stat">
+            <h2>500+</h2>
+            <span>Projects</span>
+        </div>
+
+        <div class="stat">
+            <h2>200+</h2>
+            <span>Happy Clients</span>
+        </div>
+
+        <div class="stat">
+            <h2>5+</h2>
+            <span>Years Experience</span>
+        </div>
+
+    </div>
+
+</div>
+ </section>
     <!---icons-->
     <section class="icons-col">
 <div class="icons">
@@ -56,37 +92,85 @@
     <i class="fab fa-instagram"></i>
 </div>
     </section>
-    <!--about-->
-    <section class="sec " id="ABOUT">
-        <h1 class="heading">ABOUT US</h1>
-        <div class="sub_heading">
-            <h1 class="heading">provding <span>everything you need</span> Best creative solution for your space</h1><br>
+    <!-- ===== ABOUT SECTION ===== -->
+
+<section class="about-luxury" id="ABOUT">
+
+    <div class="about-wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="about-left">
+
+            <span class="about-mini-title">
+                ABOUT US
+            </span>
+
+            <h1>
+                We Create Interiors
+                That Feel Elegant,
+                Modern & Timeless
+            </h1>
+
             <p>
-               We are a passionate interior design studio dedicated to transforming houses into beautiful,
-            functional, and inspiring homes. We provide everything you need to turn your space into 
-            something extraordinary, with the best creative solutions tailored to your lifestyle, 
-            taste,and needs.<br>
-                Our mission is to design interiors that feel like home — combining elegance, comfort,
-                 and smart space planning. From concept to completion, we focus on every detail to 
-                 ensur a perfect balance of style and functionality.<br>
-                 We believe every home has a unique story, and we bring that story to life through 
-                 creativity, thoughtful design, and a modern approach that makes your space truly yours.
+                We design luxurious and functional interiors that
+                perfectly match your lifestyle. From modern living
+                spaces to premium bedroom concepts, we transform
+                every corner into something beautiful and inspiring.
             </p>
-        </div>
-        <div class="box">
-            <div class="A_box">
-               <h1> interior desgin you don't have to imagine</h1>
-               <p>
-                We turn your ideas into reality with creative, modern, and functional interior design 
-                solutions. From vision to reality, we design elegant and customized spaces that match
-                 your style, comfort, and lifestyle—so you don’t just imagine your dream home, you live it.
-               </p><br>
-               
-              <a href="/about-details" class="btn btn1">More Details</a>
+
+            <!-- FEATURES -->
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <h2>500+</h2>
+                    <span>Projects Completed</span>
+                </div>
+
+                <div class="about-card">
+                    <h2>200+</h2>
+                    <span>Happy Clients</span>
+                </div>
+
+                <div class="about-card">
+                    <h2>5+</h2>
+                    <span>Years Experience</span>
+                </div>
+
+                <div class="about-card">
+                    <h2>24/7</h2>
+                    <span>Customer Support</span>
+                </div>
+
             </div>
-            <img src="{{ url_for('static', filename='img/img2.jpg') }}"alt="house" height="490" width="570">
+
+            <a href="/about-details" class="about-btn">
+                Explore More
+            </a>
+
         </div>
-    </section>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="about-right">
+
+            <img src="{{ url_for('static', filename='img/img2.jpg') }}" alt="">
+
+            <div class="floating-box">
+
+                <h3>Luxury Interior</h3>
+
+                <p>
+                    Smart modern designs with premium quality finishing.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
     <!--services-->
     <section class="sec" id="SERVICES">
         <h1 class="heading"> help you transform your <br> <span> space into fresh</span>one</h1>
@@ -162,22 +246,152 @@
     </section>
     <!--_____blog-->
     <section class="sec " id="BLOG">
-        <h1 class="heading">we design <span> indoor<br> spaces for</span>living</h1>
-        <div class="gallery-container">
-        <div class="image"><img src="{{ url_for('static', filename='img/img10.jpg') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img9.webp') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img8.webp') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img7.jpg') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img6.jpg') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img11.jpg') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/img4.jpg') }}" alt=""></div>
-        <div class="image"><img src="{{ url_for('static', filename='img/IMG12.jpg') }}" alt=""></div>
+
+    <h1 class="heading">
+        we design <span> indoor<br> spaces for</span>living
+    </h1>
+
+    <div class="gallery-container">
+
+        <!-- IMAGE 1 -->
+       <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img10.jpg') }}" alt="">
+</a>
+
+        <!-- IMAGE 2 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img9.webp') }}" alt="">
+</a>
+        <!-- IMAGE 3 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img8.webp') }}" alt="">
+</a>
+
+        <!-- IMAGE 4 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img7.jpg') }}" alt="">
+</a>
+
+        <!-- IMAGE 5 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img6.jpg') }}" alt="">
+</a>
+
+        <!-- IMAGE 6 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img11.jpg') }}" alt="">
+</a>
+
+        <!-- IMAGE 7 -->
+      <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img4.jpg') }}" alt="">
+</a>
+
+        <!-- IMAGE 8 -->
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
+    <img src="{{ url_for('static', filename='img/img12.jpg') }}" alt="">
+</a>
+
+        <!-- CENTER BOX -->
         <div class="gall">
             <h1>BLOG</h1>
-            <p>work spaces & <br> interior design </p>
+            <p>
+                work spaces & <br>
+                interior design
+            </p>
         </div>
+
+    </div>
+
+</section>
+
+<!-- ===== FAQ SECTION ===== -->
+
+<section class="faq-section sec" id="FAQ">
+
+    <h1 class="heading">
+        Frequently Asked <span>Questions</span>
+    </h1>
+
+    <div class="faq-container">
+
+        <!-- FAQ 1 -->
+
+        <div class="faq-box">
+
+            <button class="faq-question">
+                How long does an interior project take?
+                <span>+</span>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Most interior projects are completed within 4–12 weeks
+                    depending on the size, design requirements, and customization.
+                </p>
+            </div>
+
         </div>
-    </section>
+
+        <!-- FAQ 2 -->
+
+        <div class="faq-box">
+
+            <button class="faq-question">
+                Do you provide customized designs?
+                <span>+</span>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Yes, every design is fully customized according to your
+                    lifestyle, preferences, and space requirements.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FAQ 3 -->
+
+        <div class="faq-box">
+
+            <button class="faq-question">
+                Can I see a 3D design before execution?
+                <span>+</span>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Absolutely. We provide detailed 3D visualizations so you
+                    can experience your dream space before work begins.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FAQ 4 -->
+
+        <div class="faq-box">
+
+            <button class="faq-question">
+                Do you work on small apartments?
+                <span>+</span>
+            </button>
+
+            <div class="faq-answer">
+                <p>
+                    Yes, we specialize in maximizing small spaces with smart,
+                    elegant, and functional interior solutions.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
     
 
     <!-- footer-->

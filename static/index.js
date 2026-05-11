@@ -17,7 +17,21 @@ burger.addEventListener('click', () => {
     nav.classList.toggle('v-class')
 })
 
+/* FAQ TOGGLE */
 
+const faqBoxes = document.querySelectorAll(".faq-box");
+
+faqBoxes.forEach(box => {
+
+    const btn = box.querySelector(".faq-question");
+
+    btn.addEventListener("click", () => {
+
+        box.classList.toggle("active");
+
+    });
+
+});
 
 
 
