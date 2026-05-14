@@ -905,6 +905,22 @@ button:hover{
     flex-wrap:wrap;
 }
 
+footer{
+    width: 100%;
+   background: linear-gradient(135deg, #000000, #534832);
+    color: #aaa;
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* hover effect (optional premium feel) */
+footer:hover{
+    color: #e5aa70;
+    transition: 0.4s;
+}
 /* ===== TABLET ===== */
 @media(max-width:1024px){
     .footer{

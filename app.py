@@ -197,18 +197,18 @@ def delete_staff(id):
     return redirect('/staff')
 
 # ================= USER =================
-
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        username = request.form.get('username','').strip()
+
+        username = request.form.get('username','').strip().lower()
         password = request.form.get('password','').strip()
 
         conn = get_db()
         cursor = conn.cursor()
 
         cursor.execute(
-            "SELECT * FROM users WHERE username=? AND password=?",
+            "SELECT * FROM users WHERE LOWER(TRIM(username))=? AND password=?",
             (username, password)
         )
 
@@ -231,14 +231,14 @@ def logout():
 def signup():
     if request.method == 'POST':
 
-        username = request.form.get('username')
-        password = request.form.get('password')
+        username = request.form.get('username','').strip().lower
+        password = request.form.get('password','').strip()
 
         conn = get_db()
         cursor = conn.cursor()
 
         cursor.execute(
-            "SELECT * FROM users WHERE username=?",
+            "SELECT * FROM users WHERE  username=?",
             (username,)
         )
 
