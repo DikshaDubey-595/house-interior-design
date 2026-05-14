@@ -231,31 +231,40 @@ def logout():
 def signup():
     if request.method == 'POST':
 
-        username = request.form.get('username','').strip().lower
-        password = request.form.get('password','').strip()
+        username = request.form.get('username', '').strip().lower()
+        password = request.form.get('password', '').strip()
 
-        conn = get_db()
-        cursor = conn.cursor()
+        # validation
+        if not username or not password:
+            return "❌ Username or password empty"
 
-        cursor.execute(
-            "SELECT * FROM users WHERE  username=?",
-            (username,)
-        )
+        try:
+            conn = get_db()
+            cursor = conn.cursor()
 
-        if cursor.fetchone():
-            return "Username already exists"
+            # check user exists
+            cursor.execute(
+                "SELECT * FROM users WHERE username=?",
+                (username,)
+            )
 
-        cursor.execute(
-            "INSERT INTO users (username, password) VALUES (?, ?)",
-            (username, password)
-        )
+            if cursor.fetchone():
+                return "❌ Username already exists"
 
-        conn.commit()
+            # insert user
+            cursor.execute(
+                "INSERT INTO users (username, password) VALUES (?, ?)",
+                (username, password)
+            )
 
-        return redirect('/login')
+            conn.commit()
+            return redirect('/login')
+
+        except Exception as e:
+            print("ERROR:", e)
+            return "❌ Server error (check terminal)"
 
     return render_template('signup.html')
-
 @app.route('/blog1')
 def blog1():
     return render_template('blog1.html')
