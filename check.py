@@ -4,7 +4,7 @@ import sqlite3
 conn = sqlite3.connect('interior.db')
 cursor = conn.cursor()
 
-cursor.execute("SELECT * FROM contacts")
+cursor.execute("SELECT * FROM users")
 data = cursor.fetchall()
 
 for row in data:

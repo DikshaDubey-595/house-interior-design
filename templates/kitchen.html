@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Interior Design</title>
+
+<style>
+
+/* BACKGROUND */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: -1;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  padding: 60px 20px;
+  color: white;
+}
+
+.header h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
+.header p {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* GLASS BOX */
+.box {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 15px;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.feature {
+  background: rgba(255,255,255,0.15);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* PRICE */
+.price {
+  text-align: center;
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 15px;
+  background: rgba(0, 191, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.price h2 {
+  font-size: 34px;
+}
+
+/* CTA */
+.btn{
+  display: block;
+  margin: 30px auto 60px;
+  padding: 14px 35px;
+  background:#e5aa70;
+    color:black;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 16px;
+  width: fit-content;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>Luxury Modular Kitchen Design</h1>
+  <p>Modern • Smart • Space Saving Kitchen Interiors</p>
+</div>
+
+<!-- MAIN BOX -->
+<div class="box">
+
+  <h2>Our Kitchen Projects</h2>
+
+  <!-- GALLERY -->
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1588854337221-4cf9fa96059a?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=800&q=80">
+  </div>
+
+  <!-- INFO -->
+  <p style="margin-top:20px;">
+    We design premium modular kitchens with smart storage, chimney setup,
+    LED lighting, and luxury finishing. Our kitchens are modern, durable,
+    and fully customized.
+  </p>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature">Modular Setup</div>
+    <div class="feature">Smart Storage</div>
+    <div class="feature">Premium Material</div>
+    <div class="feature">Space Optimization</div>
+    <div class="feature">LED Lighting</div>
+    <div class="feature">Custom Design</div>
+  </div>
+
+  <!-- PRICE -->
+  <div class="price">
+    <h2>₹1,00,000 – ₹6,50,000</h2>
+    <p>Basic • Premium • Luxury Kitchen Packages</p>
+  </div>
+
+</div>
+<a href="/" class="btn">⬅ Back to Home</a>
+</body>
+</html>

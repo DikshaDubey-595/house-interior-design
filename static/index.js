@@ -31,7 +31,29 @@ faqBoxes.forEach(box => {
 
     });
 
+
 });
+
+
+document.querySelectorAll(".faq-question").forEach(item => {
+    item.addEventListener("click", () => {
+
+        let parent = item.parentElement;
+
+        parent.classList.toggle("active");
+
+    });
+});
+
+
+function toggleBlog(id){
+    document.getElementById(id).classList.toggle("show");
+}
+
+
+
+
+
 
 
 

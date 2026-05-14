@@ -51,13 +51,13 @@
 
     <div class="hero-buttons">
 
-        <a href="#CONTACT" class="btn-primary">
-            Book Consultation
-        </a>
+        <a href="#CONTACT" class="btn-secondary">Get Free Quote</a>
 
-        <a href="#SERVICES" class="btn-secondary">
-            Explore Services
-        </a>
+        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" 
+       target="_blank" 
+       class="btn-secondary">
+       Download Brochure
+    </a>
 
     </div>
 
@@ -93,299 +93,342 @@
 </div>
     </section>
     <!-- ===== ABOUT SECTION ===== -->
+<section class="about-section" id="ABOUT">
 
-<section class="about-luxury" id="ABOUT">
+    <h2 class="title">About Us</h2>
+    <p class="subtitle">Click on cards to explore our world of interiors</p>
 
-    <div class="about-wrapper">
+    <div class="about-grid">
 
-        <!-- LEFT SIDE -->
-        <div class="about-left">
-
-            <span class="about-mini-title">
-                ABOUT US
-            </span>
-
-            <h1>
-                We Create Interiors
-                That Feel Elegant,
-                Modern & Timeless
-            </h1>
-
-            <p>
-                We design luxurious and functional interiors that
-                perfectly match your lifestyle. From modern living
-                spaces to premium bedroom concepts, we transform
-                every corner into something beautiful and inspiring.
-            </p>
-
-            <!-- FEATURES -->
-
-            <div class="about-grid">
-
-                <div class="about-card">
-                    <h2>500+</h2>
-                    <span>Projects Completed</span>
-                </div>
-
-                <div class="about-card">
-                    <h2>200+</h2>
-                    <span>Happy Clients</span>
-                </div>
-
-                <div class="about-card">
-                    <h2>5+</h2>
-                    <span>Years Experience</span>
-                </div>
-
-                <div class="about-card">
-                    <h2>24/7</h2>
-                    <span>Customer Support</span>
-                </div>
-
-            </div>
-
-            <a href="/about-details" class="about-btn">
-                Explore More
-            </a>
-
+        <!-- CARD 1 -->
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" />
+            <details>
+                <summary>🏡 Our Vision</summary>
+                <p>
+                    We aim to transform ordinary spaces into extraordinary living experiences.
+                    Every design is created with passion, creativity, and attention to detail.
+                    Our vision is to make modern interior design accessible and elegant for everyone.
+                </p>
+            </details>
         </div>
 
-        <!-- RIGHT SIDE -->
-
-        <div class="about-right">
-
-            <img src="{{ url_for('static', filename='img/img2.jpg') }}" alt="">
-
-            <div class="floating-box">
-
-                <h3>Luxury Interior</h3>
-
+        <!-- CARD 2 -->
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36" />
+            <details>
+                <summary>🎨 Design Philosophy</summary>
                 <p>
-                    Smart modern designs with premium quality finishing.
+                    We believe design is not just decoration, it is lifestyle.
+                    Our philosophy blends functionality with aesthetics to create timeless interiors.
+                    Every space tells a unique story crafted specially for you.
                 </p>
+            </details>
+        </div>
 
-            </div>
+        <!-- CARD 3 -->
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858" />
+            <details>
+                <summary>🛠 Our Expertise</summary>
+                <p>
+                    From modular kitchens to luxury wardrobes and full home interiors,
+                    we provide end-to-end solutions with premium finishing and smart space planning.
+                </p>
+            </details>
+        </div>
 
+        <!-- CARD 4 -->
+        <div class="about-card">
+            <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6" />
+            <details>
+                <summary>⭐ Why Choose Us</summary>
+                <p>
+                    We focus on quality, trust, timely delivery, and customer satisfaction.
+                    Our team ensures every project is handled with professionalism and care.
+                </p>
+            </details>
         </div>
 
     </div>
 
 </section>
     <!--services-->
-    <section class="sec" id="SERVICES">
-        <h1 class="heading"> help you transform your <br> <span> space into fresh</span>one</h1>
-        <div class="services_box">
-            <div class="boxes">
-                <img src="{{ url_for('static', filename='img/img3.jpg') }}" alt="" height="230px" width="20px">
-                <h1>interior design</h1>
-                <p> We create beautiful, functional, and modern interiors that perfectly match your lifestyle and needs. Our designs turn your space into a comfortable and inspiring home.</p>
-                    <a href="/interior-design" class="learn-btn">Learn More</a>
-            </div>
-            <div class="boxes">
-                <img src="{{ url_for('static', filename='img/img4.jpg') }}" alt="" height="230px" width="20px">
-                <h1>interior styling</h1>
-                <p> We enhance your space with the right colors, furniture, and decor to give it a stylish and elegant look that feels warm and personalized.</p>
-                   <a href="/interior-styling" class="learn-btn">Learn More</a>
-            </div>
-            <div class="boxes">
-                <img src="{{ url_for('static', filename='img/img5.jpg') }}" alt="" height="230px" width="20px">
-                <h1>interior architecture</h1>
-                <p> We enhance your space with the right colors, furniture, and decor to give it a stylish and elegant look that feels warm and personalized.</p>
-                    <a href="/interior-architecture" class="learn-btn">Learn More</a>
-            </div>
-        </div>
-    </section>
+    <section class="services-section"  id="SERVICES">
 
+    <h1 class="heading">
+  Help You Trasnform Your<span><br>Space Into Fresh</span>one
+</h1>
+    <div class="service-container">
+
+  <div class="service-card full" onclick="window.location.href='/full-home'">
+    <div class="overlay"></div>
+    
+    <h3>Full Home</h3>
+    <p>Complete interior design</p>
+    <button>View Details</button>
+  </div>
+
+  <div class="service-card kitchen" onclick="window.location.href='/kitchen'">
+    <div class="overlay"></div>
+    <h3>Kitchen</h3>
+    <p>Modular kitchen designs</p>
+    <button>View Details</button>
+  </div>
+
+  <div class="service-card wardrobe" onclick="window.location.href='/wardrobe'">
+    <div class="overlay"></div>
+    <h3>Wardrobe</h3>
+    <p>Custom wardrobe design</p>
+    <button>View Details</button>
+  </div>
+
+</div>
+</div>
+</section>
     <!--contact-->
 
     
-    <section class="sec" id="CONTACT">
-        <h1 class="heading">We bring life <br> to your <span> dream sapce</span></h1>
-        <div class="contact_sec">
-            <div class="contact_box">
-                <h2 class="heading"> contact us</h2>
-                
-                
-                <form action="/contact" method="POST">
+   <section class="contact-section"  id="CONTACT">
 
-    <input type="text" name="name" placeholder="Your Name" required>
+    <h2 class="contact-title">Contact <span>Us</span></h2>
+    <p class="contact-subtitle">Let’s design your dream space ✨</p>
 
-    <input type="email" name="email" placeholder="Your Email" required>
+    <div class="contact-container">
 
-    <textarea name="message" placeholder="Your Message" required></textarea>
-
-    
-    {% if not session.get('user') %}
-
-        <div class="login-warning">
-            ⚠️ Please login first before filling the contact form
-
-            <br><br>
-
-            <a href="/login">
-                <button type="button">Go To Login</button>
-            </a>
-        </div>
-
-    {% else %}
-
-        <button class="btn btn2" type="submit">Submit</button>
-
-    {% endif %}
-
-</form>
-              
-            </div>
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d946535.
-                7021105508!2d76.837499!3d22.07234155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.
-                1!5e0!3m2!1sen!2sin!4v1776076171588!5m2!1sen!2sin" allowfullscreen="" loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade"> </iframe>
-            </div>
-        </div>
-    </section>
-    <!--_____blog-->
-    <section class="sec " id="BLOG">
-
-    <h1 class="heading">
-        we design <span> indoor<br> spaces for</span>living
-    </h1>
-
-    <div class="gallery-container">
-
-        <!-- IMAGE 1 -->
-       <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img10.jpg') }}" alt="">
-</a>
-
-        <!-- IMAGE 2 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img9.webp') }}" alt="">
-</a>
-        <!-- IMAGE 3 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img8.webp') }}" alt="">
-</a>
-
-        <!-- IMAGE 4 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img7.jpg') }}" alt="">
-</a>
-
-        <!-- IMAGE 5 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img6.jpg') }}" alt="">
-</a>
-
-        <!-- IMAGE 6 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img11.jpg') }}" alt="">
-</a>
-
-        <!-- IMAGE 7 -->
-      <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img4.jpg') }}" alt="">
-</a>
-
-        <!-- IMAGE 8 -->
-        <a href="{{ url_for('static', filename='files/brochure.pdf') }}" target="_blank" class="image">
-    <img src="{{ url_for('static', filename='img/img12.jpg') }}" alt="">
-</a>
-
-        <!-- CENTER BOX -->
-        <div class="gall">
-            <h1>BLOG</h1>
-            <p>
-                work spaces & <br>
-                interior design
+        <!-- LEFT SIDE INFO -->
+        <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p class="desc">
+                Have a project in mind? We’d love to help you design your perfect space.
             </p>
+
+            <div class="info-item">📧 design@interior.com</div>
+            <div class="info-item">📞 +91 9876543210</div>
+            <div class="info-item">📍 India</div>
+        </div>
+
+        <!-- CENTER FORM -->
+        <form action="/contact" method="POST" class="contact-form">
+
+            <div class="input-box">
+                <input type="text" name="name" required>
+                <label>Your Name</label>
+            </div>
+
+            <div class="input-box">
+                <input type="email" name="email" required>
+                <label>Your Email</label>
+            </div>
+
+            <div class="input-box">
+                <textarea name="message" required></textarea>
+                <label>Your Message</label>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <!-- RIGHT SIDE MAP -->
+        <div class="map-box">
+            <iframe 
+                src="https://www.google.com/maps?q=India&output=embed"
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
         </div>
 
     </div>
 
 </section>
+    <!--_____blog-->
+   <section class="blog-section"  id="BLOG">
 
+    <div class="header">
+       <h2>Interior <span>Design Blog</span></h2>
+        <p>Ideas & transformation stories for your dream home</p>
+    </div>
+
+    <div class="blog-container">
+
+        <!-- FEATURED BLOG -->
+        <div class="featured-blog">
+
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+
+            <div class="content">
+                
+                <h3>Luxury Modern Home Transformation</h3>
+
+                <p class="preview">
+                    A simple house transformed into a luxury modern living space with smart lighting and premium design.
+                </p>
+
+                <button onclick="toggleBlog('b1')">Read More</button>
+
+                <div class="full-text" id="b1">
+                    <p>
+                        This project focused on combining comfort with luxury. We used warm tones,
+                        modular furniture, hidden lighting, and premium textures to enhance the space.
+                    </p>
+                    <p>
+                        Every corner was designed carefully to maximize space utilization while maintaining elegance.
+                        The final result is a modern, open and stylish home that feels both cozy and premium.
+                    </p>
+                    <a href="{{ url_for('blog1') }}" class="learn-btn">
+    Learn More →
+</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIDE BLOGS -->
+        <div class="side-blogs">
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6">
+
+                <div>
+                    <h4>Living Room Design Tips</h4>
+                    <p>Simple tricks for elegant interiors</p>
+
+                    <button onclick="toggleBlog('b2')">Read More</button>
+
+                    <div class="full-text" id="b2">
+                        <p>
+                            Use neutral colors, soft lighting and minimal furniture to create a modern living room feel.
+                        </p>
+                        <a href="{{ url_for('blog2') }}" class="learn-btn">
+    Learn More →
+</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858">
+
+                <div>
+                    <h4>Modular Kitchen Ideas</h4>
+                    <p>Smart storage solutions</p>
+
+                    <button onclick="toggleBlog('b3')">Read More</button>
+
+                    <div class="full-text" id="b3">
+                        <p>
+                            L-shape and U-shape kitchens with hidden storage improve functionality and look premium.
+                        </p>
+                        <a href="{{ url_for('blog3') }}" class="learn-btn">
+    Learn More →
+</a>
+                    </div>
+
+                </div>
+                
+            </div>
+ <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae">
+        <div>
+            <h4>Bathroom Design</h4>
+            <p>Modern and clean bathroom ideas.</p>
+            <button onclick="toggleBlog('b5')">Read More</button>
+            <div class="full-text" id="b5">
+                <p>Upgrade your bathroom with modern tiles, smart storage and elegant lighting 
+    for a clean and refreshing space.</p>
+                <a href="{{ url_for('blog4') }}" class="learn-btn">
+    Learn More →
+</a>
+            </div>
+        </div>
+        
+        </div>
+
+    </div>
+
+</section>
 <!-- ===== FAQ SECTION ===== -->
+<section class="faq-section">
 
-<section class="faq-section sec" id="FAQ">
-
-    <h1 class="heading">
-        Frequently Asked <span>Questions</span>
-    </h1>
+    <h2>Frequently <span>Asked Questions</span></h2>
+    <p class="faq-subtitle">Everything you need to know about our services</p>
 
     <div class="faq-container">
 
-        <!-- FAQ 1 -->
-
-        <div class="faq-box">
-
-            <button class="faq-question">
-                How long does an interior project take?
-                <span>+</span>
-            </button>
-
-            <div class="faq-answer">
-                <p>
-                    Most interior projects are completed within 4–12 weeks
-                    depending on the size, design requirements, and customization.
-                </p>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>What services do you offer?</span>
+                <span class="icon">+</span>
             </div>
-
+            <div class="faq-answer">
+                <p>We offer complete interior design solutions including modular kitchens, wardrobes, and full home interiors.</p>
+            </div>
         </div>
 
-        <!-- FAQ 2 -->
-
-        <div class="faq-box">
-
-            <button class="faq-question">
-                Do you provide customized designs?
-                <span>+</span>
-            </button>
-
-            <div class="faq-answer">
-                <p>
-                    Yes, every design is fully customized according to your
-                    lifestyle, preferences, and space requirements.
-                </p>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How much does interior design cost?</span>
+                <span class="icon">+</span>
             </div>
-
+            <div class="faq-answer">
+                <p>The cost depends on your requirements, space size, and materials. We provide budget-friendly to luxury solutions.</p>
+            </div>
         </div>
 
-        <!-- FAQ 3 -->
-
-        <div class="faq-box">
-
-            <button class="faq-question">
-                Can I see a 3D design before execution?
-                <span>+</span>
-            </button>
-
-            <div class="faq-answer">
-                <p>
-                    Absolutely. We provide detailed 3D visualizations so you
-                    can experience your dream space before work begins.
-                </p>
+        <div class="faq-item">
+            <div class="faq-question">
+                <span>How long does a project take?</span>
+                <span class="icon">+</span>
             </div>
-
+            <div class="faq-answer">
+                <p>Typically, a full home project takes 4–8 weeks depending on design complexity.</p>
+            </div>
+            
         </div>
 
-        <!-- FAQ 4 -->
+<div class="faq-item">
+    <div class="faq-question">
+        <span>Do you provide customized designs?</span>
+        <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+        <p>Yes, we create fully customized designs based on your needs, space and budget.</p>
+    </div>
+</div>
 
-        <div class="faq-box">
+<!-- FAQ 5 -->
+<div class="faq-item">
+    <div class="faq-question">
+        <span>Can I see design samples before starting?</span>
+        <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+        <p>Absolutely! We provide 3D designs and sample layouts before final execution.</p>
+    </div>
+</div>
 
-            <button class="faq-question">
-                Do you work on small apartments?
-                <span>+</span>
-            </button>
+<!-- FAQ 6 -->
+<div class="faq-item">
+    <div class="faq-question">
+        <span>Do you offer budget-friendly packages?</span>
+        <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+        <p>Yes, we have flexible packages from budget-friendly to premium interiors.</p>
+    </div>
+</div>
 
-            <div class="faq-answer">
-                <p>
-                    Yes, we specialize in maximizing small spaces with smart,
-                    elegant, and functional interior solutions.
-                </p>
-            </div>
-
-        </div>
+<!-- FAQ 7 -->
+<div class="faq-item">
+    <div class="faq-question">
+        <span>What materials do you use?</span>
+        <span class="icon">+</span>
+    </div>
+    <div class="faq-answer">
+        <p>We use high-quality materials including plywood, laminates, MDF, and premium finishes.</p>
+    </div>
+</div>
 
     </div>
 
@@ -395,36 +438,68 @@
     
 
     <!-- footer-->
-     <section>
-        <div class="footer">
-            <div class="f-box">
-                <h2>information</h2>
-                <li><a href="#ABOUT">About Us</a></li>
-                <li><a href="#SERVICES">Services</a></li>
-                <li><a href="#CONTACT">Contact</a></li>
-                <li><a href="#BLOG">Blog</a></li>
-            </div>
-                
-                 <div class="f-box">
+<div class="footer">
+
+    <!-- ABOUT -->
+    <div class="f-box">
+        <h2>Interior Studio</h2>
+        <p>
+            We create modern, elegant and functional interiors that transform your space into something beautiful.
+        </p>
+
+        <div class="footer-social">
+            <a href="#">🌐</a>
+            <a href="#">📘</a>
+            <a href="#">📸</a>
+            <a href="#">🐦</a>
+        </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="f-box">
+        <h2>Quick Links</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#SERVICES">Services</a></li>
+            <li><a href="#BLOG">Blog</a></li>
+            <li><a href="#CONTACT">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="f-box">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Full Home Interior</li>
+            <li>Modular Kitchen</li>
+            <li>Wardrobe Design</li>
+            <li>Bathroom Design</li>
+        </ul>
+    </div>
+    
+<div class="f-box">
                  <h2>Useful link</h2>
                  <ul>
                   <li><a href="/privacy"> privacy policy</a></li>
                    <li><a href="/terms">terms & conditions</a></li></ul>
                    </div>
 
-                    <div class="f-box">
-                 <h2>Get in touch</h2>
-                 <li><a>BEINTERIOR@gmail.com</a></li>
-                 <li><a>+91 90875XXXX</a></li>
-                 <li><a>Bhopal, Madhya Pradesh</a></li>
-                 <li><a>24/7 support</a></li>
-                    </div>
+    <!-- CONTACT -->
+    <div class="f-box">
+        <h2>Contact Info</h2>
+        <ul>
+            <li>📍 India</li>
+            <li>📞 +91 9876543210</li>
+            <li>📧 design@interior.com</li>
+        </ul>
+    </div>
 
-            
-        </div>
-     </section>
-     <footer> @ 2026 BEINTERIOR | All Rights Reserved</footer>
+</div>
 
+<!-- BOTTOM BAR -->
+<footer>
+    © 2026 Interior Studio | All Rights Reserved
+</footer>
 
      
     <script src="{{ url_for('static', filename='index.js') }}"></script>
@@ -432,4 +507,3 @@
 
    
 </body>
-

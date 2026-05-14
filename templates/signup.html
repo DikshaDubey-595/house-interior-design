@@ -3,59 +3,365 @@
 <head>
     <title>Signup</title>
     <style>
-body{
-    font-family:Arial;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    background:#eee;
+/* ===== REGISTER PAGE ===== */
+
+.register-page{
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.7),
+    rgba(0,0,0,0.7)),
+    url("/static/img/img10.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 40px;
 }
 
-.box{
-    background:white;
-    padding:30px;
-    border-radius:10px;
-    width:300px;
+/* CONTAINER */
+
+.register-container{
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 70px;
 }
 
-input{
-    width:100%;
-    padding:10px;
-    margin:10px 0;
+/* LEFT */
+
+.register-left{
+
+    flex: 1;
 }
 
-button{
-    width:100%;
-    padding:10px;
-    background:black;
-    color:white;
-    border:none;
+.register-left h1{
+
+    color: white;
+
+    font-size: 62px;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    font-family: "Playfair Display", serif;
+}
+
+.register-left p{
+
+    color: rgba(255,255,255,0.85);
+
+    font-size: 18px;
+
+    line-height: 2;
+
+    max-width: 520px;
+}
+
+/* BOX */
+
+.register-box{
+
+    width: 450px;
+
+    padding: 55px 40px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 15px 45px rgba(0,0,0,0.25);
+}
+
+/* HEADING */
+
+.register-box h2{
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 42px;
+
+    margin-bottom: 35px;
+
+    font-family: "Playfair Display", serif;
+}
+
+/* INPUT */
+
+.input-box{
+
+    position: relative;
+
+    margin-bottom: 30px;
+}
+
+.input-box input{
+
+    width: 100%;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.08);
+
+    outline: none;
+
+    color: white;
+
+    font-size: 16px;
+}
+
+/* LABEL */
+
+.input-box label{
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 18px;
+
+    transform: translateY(-50%);
+
+    color: rgba(255,255,255,0.7);
+
+    pointer-events: none;
+
+    transition: 0.4s ease;
+}
+
+/* FLOAT EFFECT */
+
+.input-box input:focus + label,
+.input-box input:valid + label{
+
+    top: -10px;
+
+    left: 14px;
+
+    background: #181818;
+
+    padding: 0 8px;
+
+    font-size: 13px;
+
+    color: #e5aa70;
+}
+
+/* FOCUS */
+
+.input-box input:focus{
+
+    border-color: #e5aa70;
+
+    box-shadow:
+    0 0 15px rgba(229,170,112,0.3);
+}
+
+/* BUTTON */
+
+.register-btn{
+
+    width: 100%;
+
+    padding: 17px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background: #e5aa70;
+
+    color: black;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.5s ease;
+}
+
+/* HOVER */
+
+.register-btn:hover{
+
+    background: white;
+
+    transform: translateY(-5px);
+}
+
+/* LOGIN */
+
+.login-link{
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: rgba(255,255,255,0.8);
+}
+
+.login-link a{
+
+    color: #e5aa70;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+    .register-container{
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .register-left h1{
+
+        font-size: 50px;
+    }
+
+    .register-left p{
+
+        margin: auto;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .register-page{
+
+        padding: 20px;
+    }
+
+    .register-box{
+
+        width: 100%;
+
+        padding: 45px 28px;
+    }
+
+    .register-left h1{
+
+        font-size: 40px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .register-left h1{
+
+        font-size: 30px;
+    }
+
+    .register-left p{
+
+        font-size: 15px;
+    }
+
+    .register-box h2{
+
+        font-size: 32px;
+    }
+
 }
 </style>
 </head>
 <body>
-    <div class="box">
-      <h2>Signup</h2>  
+    <section class="register-page">
 
-    <form method="POST">
+    <div class="register-container">
 
-        <input type="text"
-               name="username"
-               placeholder="Enter Username"
-               required>
+        <!-- LEFT CONTENT -->
 
-        <input type="password"
-               name="password"
-               placeholder="Enter Password"
-               required>
+        <div class="register-left">
 
-        <button type="submit">
-            Sign Up
-        </button>
+            <h1>Create Your Dream Space</h1>
 
-    </form>
+            <p>
+                Join BEINTERIOR and discover elegant interior solutions,
+                modern designs, luxury styling, and personalized home experiences.
+            </p>
+
+        </div>
+
+        <!-- REGISTER BOX -->
+
+        <div class="register-box">
+
+            <h2>Sign Up</h2>
+
+            <form method="POST">
+
+               <div class="input-box">
+    <input type="text" name="username" required>
+    <label>Username</label>
+</div>
+
+<div class="input-box">
+    <input type="password" name="password" required>
+    <label>Password</label>
+</div>
+
+                <div class="input-box">
+                    <input type="password" name="confirm_password" required>
+                    <label>Confirm Password</label>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login">Login</a>
+            </p>
+
+        </div>
+
     </div>
+
+</section>
 
 </body>
 </html>

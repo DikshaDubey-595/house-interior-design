@@ -1,39 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Messages</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<div class="glass-container">
-<h2 style="color:white;">📩 Messages</h2>
-<div class="admin-wrapper">
+    <style>
+        body{
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg,#eef2ff,#f8fafc);
+            padding:20px;
+        }
 
-<div class="sidebar">
-    <h2>BEINTERIOR</h2>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/messages">Messages</a>
-    <a href="/">Website</a>
-</div>
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:#111827;
+        }
 
-<div class="main">
+        /* container */
+        .container{
+            max-width:1100px;
+            margin:auto;
+        }
+
+        /* card style table */
+        .card{
+            background:white;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.08);
+            overflow:hidden;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:linear-gradient(90deg,#111827,#2563eb);
+            color:white;
+            padding:15px;
+            font-size:14px;
+            text-transform:uppercase;
+        }
+
+        td{
+            padding:14px;
+            border-bottom:1px solid #eee;
+            font-size:14px;
+        }
+
+        tr:hover{
+            background:#f1f5f9;
+            transition:0.3s;
+        }
+
+        /* badge style */
+        .email{
+            color:#2563eb;
+            font-weight:500;
+        }
+
+        /* message box */
+        .msg{
+            max-width:300px;
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+            color:#374151;
+        }
+
+        /* delete button */
+        .btn{
+            padding:6px 12px;
+            background:#ef4444;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#dc2626;
+        }
+
+        /* header bar */
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:15px;
+        }
+
+        .count{
+            background:#2563eb;
+            color:white;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
     <div class="topbar">
-        <h2>Messages</h2>
+        <h1>📩 User Messages</h1>
+        <div class="count">Total Messages: {{ contacts|length }}</div>
     </div>
-<div class="main-content">
-    
-<h2>Contact Messages</h2>
 
-<table border="1">
-<tr>
-  <th>ID</th>
-  <th>Name</th>
-  <th>Email</th>
-  <th>Message</th>
-</tr>
+    <div class="card">
 
-{% for row in data %}
-<tr>
-  <td data-label="ID">{{ row[0] }}</td>
-  <td data-label="Name">{{ row[1] }}</td>
-  <td data-label="Email">{{ row[2] }}</td>
-  <td data-label="Message">{{ row[3] }}</td>
-</tr>
-{% endfor %}
-</table>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Action</th>
+            </tr>
+
+            {% for c in contacts %}
+            <tr>
+                <td>{{ c[0] }}</td>
+                <td><b>{{ c[1] }}</b></td>
+                <td class="email">{{ c[2] }}</td>
+                <td class="msg">{{ c[3] }}</td>
+
+                <td>
+                    <button class="btn">Delete</button>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
 </div>
+
+</body>
+</html>
